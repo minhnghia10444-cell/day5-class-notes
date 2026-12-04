@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173831">
+  <meta name="description" content="2026 年 12 月 4 日第五天课堂笔记，涵盖自媒体入门、抖音账号落地、AI 内容实操和声音克隆。">
+  <title>第五天课程笔记 · 抖音做号与 AI 声音克隆</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f2eb;
+      --sheet: #fffdf8;
+      --ink: #202c28;
+      --muted: #56655d;
+      --green: #245d4f;
+      --forest: #173831;
+      --line: #d9ded2;
+      --wash: #ebf1e9;
+      --serif: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 0; background: var(--paper); color: var(--ink); font: 16px/1.78 var(--sans); }
+    a { color: var(--green); text-underline-offset: .24em; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #a05129; outline-offset: 4px; }
+    .shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .skip { position: absolute; inset: 8px auto auto 8px; padding: 8px 14px; background: var(--sheet); transform: translateY(-150%); }
+    .skip:focus { transform: none; }
+    .hero { padding: 49px 0 51px; background: var(--forest); color: #f6f7ed; border-bottom: 5px solid #b5c49c; }
+    .hero-meta { color: #d0dbca; font-size: .83rem; letter-spacing: .12em; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: var(--serif); }
+    h1 { margin-top: 12px; font-size: clamp(2.5rem, 5.4vw, 4.65rem); letter-spacing: -.035em; line-height: 1.13; }
+    .hero p { max-width: 43em; margin-top: 17px; color: #e0e9dc; font-size: clamp(1rem, 1.9vw, 1.17rem); }
+    .layout { display: grid; grid-template-columns: 218px minmax(0, 1fr); align-items: start; gap: 30px; padding-block: 35px 24px; }
+    .rail { position: sticky; top: 24px; min-width: 0; }
+    .rail h2 { font: 750 .92rem/1.4 var(--sans); margin: 0 0 12px 3px; color: var(--muted); }
+    .rail ol { margin: 0; padding: 0; list-style: none; }
+    .rail a { display: flex; align-items: baseline; gap: 9px; min-height: 44px; padding: 10px 8px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); line-height: 1.42; }
+    .rail a:hover { color: var(--green); background: var(--wash); }
+    .nav-num, .chapter-num { color: var(--green); font-variant-numeric: tabular-nums; font-weight: 760; }
+    .rail > a { margin-top: 12px; color: var(--green); }
+    main { min-width: 0; }
+    .chapter { padding: clamp(20px, 4vw, 42px); margin-bottom: 20px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: 20px; }
+    .chapter-head { display: flex; align-items: baseline; gap: 13px; }
+    .chapter-num { font-size: .92rem; }
+    h2 { font-size: clamp(1.6rem, 3.15vw, 2.35rem); line-height: 1.22; letter-spacing: -.025em; }
+    h3 { margin-top: 23px; margin-bottom: 6px; font-size: 1.05rem; line-height: 1.45; }
+    .source { margin: 8px 0 16px; color: var(--muted); font-size: .87rem; }
+    .standfirst { padding: 10px 14px; border-inline-start: 3px solid #578475; background: var(--wash); color: #233e34; font-weight: 670; }
+    .chapter p + p { margin-top: 8px; }
+    .chapter ul, .chapter ol { margin: 7px 0 0; padding-inline-start: 1.3em; }
+    .chapter li + li { margin-top: 7px; }
+    details { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); }
+    summary { min-height: 35px; cursor: pointer; color: var(--green); font-weight: 700; }
+    .timestamps { display: grid; grid-template-columns: max-content 1fr; gap: 4px 15px; margin: 6px 0 2px; color: var(--muted); font-size: .9rem; }
+    .timestamps dt { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .timestamps dd { margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+    .box { padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; }
+    .box h4 { margin: 0 0 5px; font-size: .98rem; }
+    .box p { font-size: .95rem; }
+    .example { margin-top: 11px; padding: 11px 15px; border: 1px solid var(--line); border-radius: 8px; color: #2a463a; }
+    .steps { margin-top: 10px; color: var(--green); font-weight: 700; }
+    .assignment { margin-bottom: 0; background: var(--wash); }
+    footer { padding: 0 0 31px; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 760px) {
+      .shell { width: calc(100% - 28px); }
+      .hero { padding: 34px 0; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 15px; padding-top: 19px; }
+      .rail { position: static; }
+      .rail ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+      .rail a { overflow-wrap: anywhere; }
+      .rail > a { margin-top: 4px; }
+      .chapter { padding: 19px 16px; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .timestamps { gap: 3px 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      @page { margin: 14mm; }
+      body, .chapter { background: #fff; }
+      .shell { width: 100%; }
+      .hero { padding: 0 0 12px; color: #142f25; background: #fff; border-bottom-width: 2px; }
+      .hero-meta, .hero p { color: #34453d; }
+      h1 { font-size: 32pt; }
+      h2, h3, summary { break-after: avoid; }
+      .layout { display: block; padding-top: 12px; }
+      .rail, .skip { display: none; }
+      .chapter { padding: 12px 0; margin-bottom: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+      .box, .standfirst, .example { break-inside: avoid; }
+      footer { padding-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#notes">跳到课程正文</a>
+  <header class="hero">
+    <div class="shell">
+      <div class="hero-meta">第五天课程笔记 · 2026 年 12 月 4 日</div>
+      <h1>抖音做号与 AI 声音克隆</h1>
+      <p>从用户为什么愿意看开始，确定账号卖什么、拍给谁看。再用对标和数据安排内容、改作品，最后学会用最近一次真人口播做配音和补录。</p>
+    </div>
+  </header>
+  <div class="shell layout">
+    <nav class="rail" aria-labelledby="contents-title">
+      <h2 id="contents-title">本日目录</h2>
+      <ol>
+        <li><a href="#intro"><span class="nav-num">01</span><span>自媒体为什么值得做</span></a></li>
+        <li><a href="#account"><span class="nav-num">02</span><span>平台逻辑与账号落地</span></a></li>
+        <li><a href="#workflow"><span class="nav-num">03</span><span>做号全流程与 AI 实操</span></a></li>
+        <li><a href="#voice"><span class="nav-num">04</span><span>声音克隆实操</span></a></li>
+      </ol>
+      <a href="#assignment">课后练习与交付</a>
+    </nav>
+
+    <main id="notes">
+      <section class="chapter" id="intro" aria-labelledby="intro-title">
+        <div class="chapter-head"><span class="chapter-num" aria-hidden="true">01</span><h2 id="intro-title">自媒体为什么值得做</h2></div>
+        <p class="source">补录来源 · 桌面录音《第五天课程 1》 · 约 29 分 38 秒</p>
+        <p class="standfirst">把账号当成一家「线上小屋」。先想谁愿意进店、为什么停留，再决定店里摆什么。</p>
+
+        <h3>注意力怎么变成商业机会</h3>
+        <p>讲师从电视广告讲起。过去观众在电视上看节目，广告预算跟着观众走。现在用户也在抖音、小红书、B 站、视频号等平台看内容，创作者可以持续提供内容，积累一批受众，再尝试商单、到店或商品等变现方式。这段导入还交代了两天的练习目标，从账号定位走到 AI 辅助选题、文案、剪辑，逐步搭起自己的 IP 内容流程。</p>
+
+        <h3>「他媒体」是从谁会看开始思考</h3>
+        <p>讲师用设计师和付费客户的审美差异举例。做商业内容时，先理解谁在付出时间或费用，对方想得到什么。把这个问题放到自媒体里，观众可能是来看一个可用的方法、一段让人共鸣的故事，或者一个自己愿意尝试的产品。账号定位就是把「我能提供什么」和「谁需要它」接起来。</p>
+
+        <h3>平台为什么要让人留下</h3>
+        <p>平台争夺的是用户的时间。用户更愿意停留，平台也有更多机会展示内容和广告。课上的假设是给 A、B 两条视频先做小范围测试，A 的观众看得更久，A 就更有机会获得后续推荐。讲师借这个例子说明观看体验与分发的关系，样本人数是课堂示意。</p>
+        <p>创作者同时要满足用户需求与平台规则。导入结尾用罗永浩直播举例，说明平台发展电商时，会用代表性的创作者和案例吸引商家与创作者入场。第二节接着讨论如何观察平台正在扶持的内容，并把方向落到自己的账号上。</p>
+
+        <details>
+          <summary>回听时间索引</summary>
+          <dl class="timestamps">
+            <dt>03:45 起</dt><dd>用线上小屋理解定位</dd>
+            <dt>06:50 起</dt><dd>注意力与自媒体的商业机会</dd>
+            <dt>12:45 起</dt><dd>「他媒体」与受众需求</dd>
+            <dt>18:20 起</dt><dd>停留、推荐与平台要求</dd>
+            <dt>27:30 起</dt><dd>直播电商案例</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="chapter" id="account" aria-labelledby="account-title">
+        <div class="chapter-head"><span class="chapter-num" aria-hidden="true">02</span><h2 id="account-title">平台逻辑与账号落地</h2></div>
+        <p class="source">录音笔 · 抖音做号实战课：平台逻辑与账号落地</p>
+        <p class="standfirst">先想赚谁的钱，再倒推内容拍给谁看。主页、选题和人设都要服务这个定位。</p>
+
+        <h3>把账号定位写成四句话</h3>
+        <p>先定商业定位。B 端可以做品牌商单、企业培训，C 端可以做到店消费、咨询或产品销售。再依次问目标人群是谁、用什么内容触达、观众会用哪一两个词记住你。人设可以随持续更新逐渐明确。</p>
+        <p class="example"><strong>定位卡</strong>　我是谁？拍给谁看？他能得到什么？凭什么是我？</p>
+        <p>以大冰小屋为例，到店体验是产品，喜欢现场音乐、想放松或社交的年轻人是目标人群，演出实拍、顾客互动和店内氛围是他们刷到后能直观感受到的内容。</p>
+
+        <h3>主页装修四件套</h3>
+        <div class="grid">
+          <div class="box"><h4>头像</h4><p>选清晰、有辨识度、能长期使用的形象。</p></div>
+          <div class="box"><h4>昵称</h4><p>用「称呼＋行业或内容关键词」，让别人容易记住和搜到。</p></div>
+          <div class="box"><h4>简介</h4><p>写清你是谁、服务谁、能提供什么，可补代表作或案例。</p></div>
+          <div class="box"><h4>背景图</h4><p>保持简洁，把重点文字放在头像遮挡区之外。先用模拟器试，再改真实主页。</p></div>
+        </div>
+
+        <h3>看对标，先学拆解</h3>
+        <ul>
+          <li>看头部的稳定栏目、腰部的可复用做法、黑马最近跑出来的选题。拆开看主页、选题、开头和脚本结构，用自己的例子验证学到的方法。</li>
+          <li>发作品前问四句：他为什么会看？听得懂吗？会共鸣吗？会好奇吗？给出至少一种具体的价值，比如教一个动作，或让人放松、感到共鸣。</li>
+          <li>老师用「一桌 → 半场 → 全场」形容由小到大的分发。把前期发布当成试错，根据反馈逐条修改。用 3 个喜欢的博主和 2 个想取关的博主反查，观众为什么想继续看、为什么会离开。</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="workflow" aria-labelledby="workflow-title">
+        <div class="chapter-head"><span class="chapter-num" aria-hidden="true">03</span><h2 id="workflow-title">抖音做号全流程与 AI 实操</h2></div>
+        <p class="source">录音笔 · 抖音做号全流程与 AI 实操</p>
+        <p class="standfirst">发布号发作品，对标号找选题。豆包拆同行作品，作者助手复盘自己的作品。</p>
+
+        <h3>先养出专门做研究的对标号</h3>
+        <p>用行业关键词搜内容。相关的点赞、收藏、评论或关注，无关的长按「不感兴趣」。从推荐流、话题标签、关键词搜索、评论区「AI 解析」下方的相似作品找对标。课堂练习是至少关注 <strong>30 位赛道内博主</strong>。</p>
+
+        <h3>把 AI 用在两种不同的问题上</h3>
+        <ul>
+          <li><strong>拆对标。</strong> 分享作品或把链接发给豆包，问开头怎样留人、用户为什么愿意看、结构能否用到自己的选题。把找到的可复用做法和例子记入选题库。</li>
+          <li><strong>复盘自己。</strong> 在抖音「创作者中心 → 作者助手」里，结合播放量、点赞、2 秒跳出、5 秒完播和评论对比作品，决定下一条改选题、第一句话，还是中段表达。AI 负责归纳，创作者结合原片与数据做判断。</li>
+        </ul>
+        <p class="example"><strong>拆解提问</strong>　这条视频开头给了观众什么看下去的理由？正文如何兑现？如果拍给我的目标受众，选题和开头可以怎么改？</p>
+
+        <h3>把同一群人的需求变成栏目</h3>
+        <p>从目标受众的 3–5 个需求出发，每个需求设一个栏目，栏目下排选题，每个选题写成有开头、正文和结尾的文案。例如职场观众可以同时关心 AI 前沿、求职和成长。课上用「选题四成、开头六成」提醒大家优先打磨这两处。</p>
+
+        <h3>专业流程与投放示例</h3>
+        <p class="steps">产品与人群摸底 → 对标调研 → 定栏目和排期 → 拍剪发布 → 复盘迭代</p>
+        <p>课上给的调研样本是头部 15 个、腰部 10 个、黑马 5 个，再从中挑产品、人群都接近的标杆。内容方案定栏目、选题、呈现方式和更新频率。每周复盘哪些作品值得继续做、下周拍什么、哪些问题容易重复出现。</p>
+        <p>起号先做流量与信任内容。老师演示的抖加方案是备 20 条测试，从中挑 10 条、再挑 5 条，最后重点投 1 条。扩量期参考流量、信任、转化 <strong>5∶3∶2</strong>。两组数字都是课堂方案的参考。</p>
+      </section>
+
+      <section class="chapter" id="voice" aria-labelledby="voice-title">
+        <div class="chapter-head"><span class="chapter-num" aria-hidden="true">04</span><h2 id="voice-title">声音克隆实操</h2></div>
+        <p class="source">录音笔 · 声音克隆实操：最新口播才是最佳音源</p>
+        <p class="standfirst">补同一条视频，优先取原片的真人音轨。没有可用原片时，选最近一条表达状态相近的真人口播。</p>
+
+        <h3>选样本，再把生成音放回原片听</h3>
+        <p>课堂演示建议选 <strong>10–30 秒</strong>的干净单人声音，优先选择语速、情绪和气口与原片接近的片段。模型会参考样本的停顿和节奏，优先使用真人样本可减少旧合成音的偏差。生成后把补录句放回原片前后一起听，核对音色、音量、语速、停顿和情绪衔接。</p>
+
+        <h3>网页操作与 API 复用</h3>
+        <ol>
+          <li><strong>网页端。</strong> 课堂在 Fish Audio 选「即时声音克隆」，上传样本、分析并命名，再贴文案、试模型、试听下载。公开音色可以被他人搜索和使用，创建时确认可见性。</li>
+          <li><strong>API。</strong> 创建密钥并参考开发者文档完成接入，后续输入文案和音源即可生成 MP3。密钥保存在私密配置中。使用 MiniMax 时，先只接通 API，把创建音色、生成配音留到正式使用时。老师提到 MiniMax 的音色创建约 9.8–9.9 元／次，这是课堂提及的费用。</li>
+          <li><strong>下一节衔接。</strong> 声音克隆先解决配音或漏句补录，数字人再把声音接到出镜形象上。</li>
+        </ol>
+      </section>
+
+      <section class="chapter assignment" id="assignment" aria-labelledby="assignment-title">
+        <h2 id="assignment-title">课后练习与交付</h2>
+        <ol>
+          <li><strong>账号定位和主页。</strong> 写四句话定位，模拟装修后更新真实主页四件套并截图。</li>
+          <li><strong>对标和选题。</strong> 对标号关注至少 30 位同行，记录 3 个想持续关注和 2 个想取关的账号及原因。选一条作品，拆出选题、开头及可用到自己账号的做法。</li>
+          <li><strong>真人口播视频。</strong> 手机拍约 <strong>30 秒</strong>真人出镜的自我介绍。可开美颜，关闭特效。12 月 4 日先保留素材，12 月 5 日开始发视频，下一节数字人实操会用到这段口播。</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <footer class="shell">
+    第一节依据桌面录音对应的校订稿和逐句转写整理。约 05:47–06:43 的转写有连续误识别，讲义使用可辨认的内容。其余三节依据微信输入法录音笔的课堂纪要与原文。
+  </footer>
+</body>
+</html>
